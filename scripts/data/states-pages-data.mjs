@@ -12,7 +12,7 @@ export const STATE_PAGES = [
     h1: "California Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your real California DoorDash, Uber, Instacart, or Amazon Flex take-home pay with high CA gas prices, Prop 22 context, 2027 ($0.765/mi) or 2026 split IRS mileage rates, and Schedule SE tax.",
-    title: "California Gig-Worker Profit & Tax Calculator (2026 Split & 2027) | GigProfitTax",
+    title: "California Gig-Worker Profit & Tax Calculator (2026 Split & 2027) | GigNetPay",
     description:
       "Free California 1099 gig-driver profit and tax calculator. Model CA gas prices, 2027 $0.765/mi & 2026 split IRS mileage deductions, 15.3% SE tax, and California FTB state income tax brackets.",
     appName: "California Gig-Worker Profit & Tax Calculator",
@@ -90,7 +90,7 @@ export const STATE_PAGES = [
     h1: "Texas Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate true take-home pay for Texas DoorDash, Uber, Instacart, and Amazon Flex drivers with 0% Texas state income tax, lower TX fuel costs, and verified 2026/2027 IRS mileage deductions.",
-    title: "Texas Gig-Worker Profit & Tax Calculator (0% State Tax | 2026 & 2027) | GigProfitTax",
+    title: "Texas Gig-Worker Profit & Tax Calculator (0% State Tax | 2026 & 2027) | GigNetPay",
     description:
       "Free Texas 1099 gig-driver profit and tax calculator. Combine Texas's 0% state personal income tax with 2027 ($0.765/mi) or 2026 split IRS mileage deductions and Schedule SE tax.",
     appName: "Texas Gig-Worker Profit & Tax Calculator",
@@ -168,7 +168,7 @@ export const STATE_PAGES = [
     h1: "Florida Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Florida Uber, DoorDash, Instacart, and Amazon Flex hourly wage with 0% Florida state income tax, SunPass toll tracking, and 2026/2027 IRS mileage deductions.",
-    title: "Florida Gig-Worker Profit & Tax Calculator (0% State Tax | 2026 & 2027) | GigProfitTax",
+    title: "Florida Gig-Worker Profit & Tax Calculator (0% State Tax | 2026 & 2027) | GigNetPay",
     description:
       "Free Florida 1099 gig-worker profit and tax calculator. Factor in 0% FL state income tax, 2027 ($0.765/mi) & 2026 split IRS mileage rates, gas costs, and federal Schedule SE tax.",
     appName: "Florida Gig-Worker Profit & Tax Calculator",
@@ -246,7 +246,7 @@ export const STATE_PAGES = [
     h1: "New York Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your real New York & NYC gig-driver take-home pay with NY state income tax (4%–10.9%), NYC local tax context, 2027 ($0.765/mi) or 2026 split IRS mileage rates, and SE tax.",
-    title: "New York Gig-Worker Profit & Tax Calculator (NY & NYC | 2026 & 2027) | GigProfitTax",
+    title: "New York Gig-Worker Profit & Tax Calculator (NY & NYC | 2026 & 2027) | GigNetPay",
     description:
       "Free New York 1099 gig-worker profit and tax calculator. Account for NY state & NYC local income taxes, congestion/bridge tolls, 2027 $0.765/mi & 2026 split IRS mileage, and SE tax.",
     appName: "New York Gig-Worker Profit & Tax Calculator",
@@ -324,7 +324,7 @@ export const STATE_PAGES = [
     h1: "Illinois Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Illinois & Chicago Uber, DoorDash, Instacart, and Amazon Flex take-home pay with Illinois's 4.95% flat state income tax, 2026/2027 IRS mileage deductions, and SE tax.",
-    title: "Illinois Gig-Worker Profit & Tax Calculator (4.95% Flat | 2026 & 2027) | GigProfitTax",
+    title: "Illinois Gig-Worker Profit & Tax Calculator (4.95% Flat | 2026 & 2027) | GigNetPay",
     description:
       "Free Illinois 1099 gig-worker profit and tax calculator. Model Illinois's flat 4.95% state tax, I-PASS tolls, 2027 $0.765/mi & 2026 split IRS mileage rates, and Schedule SE tax.",
     appName: "Illinois Gig-Worker Profit & Tax Calculator",
@@ -402,7 +402,7 @@ export const STATE_PAGES = [
     h1: "Pennsylvania Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Pennsylvania DoorDash, Uber, Instacart, and Amazon Flex take-home pay with PA's 3.07% flat state tax, local EIT / Philadelphia NPT context, and 2026/2027 IRS mileage deductions.",
-    title: "Pennsylvania Gig-Worker Profit & Tax Calculator (3.07% + Local | 2026 & 2027) | GigProfitTax",
+    title: "Pennsylvania Gig-Worker Profit & Tax Calculator (3.07% + Local | 2026 & 2027) | GigNetPay",
     description:
       "Free Pennsylvania 1099 gig-worker profit and tax calculator. Model PA's 3.07% flat income tax, local Earned Income Tax, 2027 $0.765/mi & 2026 split IRS mileage rates, and SE tax.",
     appName: "Pennsylvania Gig-Worker Profit & Tax Calculator",
@@ -480,7 +480,7 @@ export const STATE_PAGES = [
     h1: "Ohio Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Ohio DoorDash, Uber, Instacart, and Amazon Flex hourly pay with Ohio's low 0%–2.75% state tax, RITA/CCA municipal tax context, and 2026/2027 IRS mileage deductions.",
-    title: "Ohio Gig-Worker Profit & Tax Calculator (OH + Municipal | 2026 & 2027) | GigProfitTax",
+    title: "Ohio Gig-Worker Profit & Tax Calculator (OH + Municipal | 2026 & 2027) | GigNetPay",
     description:
       "Free Ohio 1099 gig-worker profit and tax calculator. Account for Ohio's low state income tax, RITA/CCA city taxes, 2027 $0.765/mi & 2026 split IRS mileage rates, and Schedule SE tax.",
     appName: "Ohio Gig-Worker Profit & Tax Calculator",
@@ -558,7 +558,7 @@ export const STATE_PAGES = [
     h1: "Georgia Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Georgia & Atlanta Uber, DoorDash, Instacart, and Amazon Flex take-home pay with Georgia's flat state income tax, low GA gas prices, and 2026/2027 IRS mileage rates.",
-    title: "Georgia Gig-Worker Profit & Tax Calculator (Flat Tax | 2026 & 2027) | GigProfitTax",
+    title: "Georgia Gig-Worker Profit & Tax Calculator (Flat Tax | 2026 & 2027) | GigNetPay",
     description:
       "Free Georgia 1099 gig-worker profit and tax calculator. Model Georgia's flat state income tax, Atlanta gas & Peach Pass tolls, 2027 $0.765/mi & 2026 split IRS mileage, and SE tax.",
     appName: "Georgia Gig-Worker Profit & Tax Calculator",
@@ -636,7 +636,7 @@ export const STATE_PAGES = [
     h1: "North Carolina Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true North Carolina DoorDash, Uber, Instacart, and Amazon Flex take-home pay with NC's low flat state income tax, low gas costs, and 2026/2027 IRS mileage deductions.",
-    title: "North Carolina Gig-Worker Profit & Tax Calculator (2026 & 2027) | GigProfitTax",
+    title: "North Carolina Gig-Worker Profit & Tax Calculator (2026 & 2027) | GigNetPay",
     description:
       "Free North Carolina 1099 gig-worker profit and tax calculator. Model NC's low flat income tax (~3.99%–4.25%), 2027 $0.765/mi & 2026 split IRS mileage rates, gas, and SE tax.",
     appName: "North Carolina Gig-Worker Profit & Tax Calculator",
@@ -714,7 +714,7 @@ export const STATE_PAGES = [
     h1: "Michigan Gig-Worker Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Michigan & Detroit DoorDash, Uber, Instacart, and Amazon Flex take-home pay with Michigan's 4.25% flat tax, Detroit/city tax context, and 2026/2027 IRS mileage deductions.",
-    title: "Michigan Gig-Worker Profit & Tax Calculator (4.25% + City | 2026 & 2027) | GigProfitTax",
+    title: "Michigan Gig-Worker Profit & Tax Calculator (4.25% + City | 2026 & 2027) | GigNetPay",
     description:
       "Free Michigan 1099 gig-worker profit and tax calculator. Model Michigan's 4.25% flat income tax, Detroit city income tax, 2027 $0.765/mi & 2026 split IRS mileage rates, and SE tax.",
     appName: "Michigan Gig-Worker Profit & Tax Calculator",

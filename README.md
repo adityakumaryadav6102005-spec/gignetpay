@@ -1,4 +1,4 @@
-# GigProfitTax — US Gig-Worker Profit & Tax Calculator (2026 & 2027)
+# GigNetPay — US Gig-Worker Profit & Tax Calculator (2026 & 2027)
 
 A 100% static, browser-based US 1099 gig-worker profit and tax calculator suite engineered for zero server cost, Core Web Vitals performance (LCP < 2.5s, CLS < 0.1), programmatic SEO across **all 50 US states + 10 gig apps + 5 tax guides**, and full Google AdSense policy compliance.
 

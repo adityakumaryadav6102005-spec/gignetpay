@@ -705,7 +705,7 @@ export const EXTRA_40_STATE_PAGES = RAW_40_STATES.map((s) => {
     taxBadge: s.taxBadge,
     h1: `${s.name} Gig-Worker Profit & Tax Calculator (2026 & 2027)`,
     subtitle: `Calculate true ${s.name} DoorDash, Uber, Instacart, and Amazon Flex take-home pay with ${s.taxDetail}, localized $${s.gasPrice.toFixed(2)}/gal fuel defaults, 2027 ($0.765/mi) or 2026 split IRS mileage rates, and Schedule SE tax.`,
-    title: `${s.name} Gig-Worker Profit & Tax Calculator (${s.taxBadge} | 2026 & 2027) | GigProfitTax`,
+    title: `${s.name} Gig-Worker Profit & Tax Calculator (${s.taxBadge} | 2026 & 2027) | GigNetPay`,
     description: `Free ${s.name} 1099 gig-driver profit and tax calculator. Model ${s.name} gas prices ($${s.gasPrice.toFixed(2)}/gal), ${s.taxBadge}, 2027 ($0.765/mi) & 2026 split IRS mileage rates, and 15.3% SE tax.`,
     appName: `${s.name} Gig-Worker Profit & Tax Calculator`,
     defaults: {

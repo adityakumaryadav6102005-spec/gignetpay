@@ -76,7 +76,7 @@ export const LEGAL_PAGES = [
         <li>Third-party vendors, including Google, use <strong>cookies</strong> and similar technologies to serve ads based on a user's prior visits to this website or other websites across the internet.</li>
         <li>Google's use of advertising cookies enables Google and its partners to serve ads to you based on your visit to ${SITE_CONFIG.brandName} and/or other sites on the Internet.</li>
         <li>You may opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>. Alternatively, you can opt out of a third-party vendor's use of cookies for personalized advertising by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">www.aboutads.info/choices</a>.</li>
-        <li>We also store a simple local browser preference (<code>gpt_cookie_consent_v1</code> in <code>localStorage</code>) to remember your cookie banner selection. You may update your preference at any time via the "Cookie Preferences" button in our website footer.</li>
+        <li>We also store a simple local browser preference (<code>gnp_cookie_consent_v1</code> in <code>localStorage</code>) to remember your cookie banner selection. You may update your preference at any time via the "Cookie Preferences" button in our website footer.</li>
       </ul>
 
       <h2>4. US State Privacy Rights (CCPA/CPRA) &amp; EEA/UK Visitors (GDPR)</h2>

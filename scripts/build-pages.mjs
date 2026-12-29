@@ -1,5 +1,5 @@
 /**
- * Zero-Dependency Static Site Generator for GigProfitTax
+ * Zero-Dependency Static Site Generator for GigNetPay
  * Generates all 71 static pages:
  *  - Homepage (/index.html)
  *  - 10 App-Specific Landing Pages (DoorDash, Uber, Instacart, Amazon Flex, Lyft, Uber Eats, Grubhub, Spark, Shipt, Roadie)

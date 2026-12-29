@@ -1,5 +1,5 @@
 /**
- * GigProfitTax — Client-Side US Gig-Worker Profit & Tax Engine
+ * GigNetPay — Client-Side US Gig-Worker Profit & Tax Engine
  * Verified IRS Mileage Rates:
  *   - 2027: $0.765/mile (IRS Notice 2027-2, effective Jan 1, 2027)
  *   - 2026 Split: $0.725/mile (Jan 1 – Jun 30, 2026) & $0.76/mile (Jul 1 – Dec 31, 2026)
@@ -23,7 +23,7 @@
     SE_TAX_RATE: 0.153
   };
 
-  var COOKIE_KEY = "gpt_cookie_consent_v1";
+  var COOKIE_KEY = "gnp_cookie_consent_v1";
   var DONUT_RADIUS = 46;
   var DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
 

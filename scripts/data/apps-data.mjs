@@ -10,7 +10,7 @@ export const HOME_PAGE = {
   h1: "US Gig-Worker Profit & Tax Calculator (2026 & 2027)",
   subtitle:
     "Calculate your true take-home pay, real hourly wage, IRS standard mileage deduction ($0.765/mi for 2027 or 2026 split rates), actual gas cost, and Schedule SE self-employment tax instantly in your browser.",
-  title: "US Gig-Worker Profit & Tax Calculator (2026 Split & 2027 IRS Mileage) | GigProfitTax",
+  title: "US Gig-Worker Profit & Tax Calculator (2026 Split & 2027 IRS Mileage) | GigNetPay",
   description:
     "Free 1099 gig-worker profit and tax calculator with the verified 2027 IRS $0.765/mile rate and 2026 split rates ($0.725 Jan–Jun, $0.76 Jul–Dec). See your true hourly wage after gas and SE tax.",
   appName: "US Gig-Worker Profit & Tax Calculator",
@@ -94,7 +94,7 @@ export const APP_PAGES = [
     h1: "DoorDash Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your real DoorDash take-home pay per hour after gas, insulated gear, 2027 IRS mileage ($0.765/mi) or 2026 split mileage ($0.725/$0.76), and 15.3% Schedule SE tax.",
-    title: "DoorDash Profit & Tax Calculator (2026 Split & 2027 $0.765/mi) | GigProfitTax",
+    title: "DoorDash Profit & Tax Calculator (2026 Split & 2027 $0.765/mi) | GigNetPay",
     description:
       "Free DoorDash earnings and 1099 tax calculator. Instantly compute your real Dasher hourly wage after gas, 2027 $0.765/mile or 2026 split IRS mileage deductions, and self-employment tax.",
     appName: "DoorDash Profit & Tax Calculator",
@@ -171,7 +171,7 @@ export const APP_PAGES = [
     h1: "Uber Driver Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Estimate true Uber & Uber Eats take-home pay, real hourly wage, Schedule SE tax, and IRS mileage deductions ($0.765/mi in 2027 or $0.725/$0.76 split for 2026).",
-    title: "Uber Driver Tax & Profit Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Uber Driver Tax & Profit Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Uber & rideshare driver profit and 1099 tax calculator. Compute exact 2027 ($0.765/mi) and 2026 split mileage deductions, real gas cost, Schedule SE tax, and net hourly pay.",
     appName: "Uber Driver Profit & Tax Calculator",
@@ -248,7 +248,7 @@ export const APP_PAGES = [
     h1: "Instacart Shopper Earnings & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Instacart Shopper hourly pay after in-store shopping time, delivery miles, gas, 2027 ($0.765/mi) or 2026 split IRS mileage rates, and SE tax.",
-    title: "Instacart Earnings & Tax Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Instacart Earnings & Tax Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Instacart full-service shopper profit and 1099 tax calculator. Factor in shopping + driving hours, 2027 $0.765/mi or 2026 split mileage deductions, actual gas, and SE tax.",
     appName: "Instacart Earnings & Tax Calculator",
@@ -325,7 +325,7 @@ export const APP_PAGES = [
     h1: "Amazon Flex Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Amazon Flex block profit after warehouse commute/route miles, gas, 2027 ($0.765/mi) or 2026 split IRS mileage deductions, and Schedule SE tax.",
-    title: "Amazon Flex Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Amazon Flex Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Amazon Flex driver profit and 1099 tax calculator. Measure real hourly pay per delivery block after gas, 2027 $0.765/mile or 2026 split IRS mileage deductions, and SE tax.",
     appName: "Amazon Flex Profit & Tax Calculator",
@@ -402,7 +402,7 @@ export const APP_PAGES = [
     h1: "Lyft Driver Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Lyft driver take-home pay, real hourly wage, Schedule SE tax, and IRS mileage deductions ($0.765/mi in 2027 or $0.725/$0.76 split for 2026).",
-    title: "Lyft Driver Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Lyft Driver Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Lyft rideshare profit and 1099 tax calculator. Compute real Lyft hourly pay after gas, 2027 ($0.765/mi) & 2026 split IRS mileage deductions, and 15.3% SE tax.",
     appName: "Lyft Driver Profit & Tax Calculator",
@@ -479,7 +479,7 @@ export const APP_PAGES = [
     h1: "Uber Eats Driver Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Uber Eats delivery take-home pay per hour after gas, 2027 ($0.765/mi) or 2026 split ($0.725/$0.76) IRS mileage deductions, and 15.3% Schedule SE tax.",
-    title: "Uber Eats Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Uber Eats Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Uber Eats courier profit and 1099 tax calculator. Compute exact net hourly pay after fuel, 2027 $0.765/mi or 2026 split IRS mileage write-offs, and SE tax.",
     appName: "Uber Eats Profit & Tax Calculator",
@@ -556,7 +556,7 @@ export const APP_PAGES = [
     h1: "Grubhub Driver Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Grubhub delivery profit, real hourly wage, actual gas cost, 2027 ($0.765/mi) or 2026 split IRS mileage deductions, and federal SE tax.",
-    title: "Grubhub Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Grubhub Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Grubhub driver profit and 1099-NEC tax calculator. Factor in block pay, tips, 2027 ($0.765/mi) & 2026 split IRS mileage deductions, actual gas, and Schedule SE tax.",
     appName: "Grubhub Driver Profit & Tax Calculator",
@@ -633,7 +633,7 @@ export const APP_PAGES = [
     h1: "Walmart Spark Driver Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate true Walmart Spark Driver take-home pay after curbside/Shop & Deliver hours, multi-stop batch miles, gas, 2027 ($0.765/mi) or 2026 split IRS mileage, and SE tax.",
-    title: "Walmart Spark Driver Profit & Tax Calculator (2026 & 2027) | GigProfitTax",
+    title: "Walmart Spark Driver Profit & Tax Calculator (2026 & 2027) | GigNetPay",
     description:
       "Free Walmart Spark Driver profit and 1099-NEC tax calculator. Calculate true hourly wage across Curbside, GMD batch routes, and Shop & Deliver using 2026 split & 2027 IRS mileage.",
     appName: "Walmart Spark Driver Profit & Tax Calculator",
@@ -710,7 +710,7 @@ export const APP_PAGES = [
     h1: "Shipt Shopper Earnings & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Shipt Shopper hourly wage after in-store Target/grocery shopping time, delivery miles, gas, 2027 ($0.765/mi) or 2026 split IRS mileage, and SE tax.",
-    title: "Shipt Shopper Earnings & Tax Calculator (2026 Split & 2027) | GigProfitTax",
+    title: "Shipt Shopper Earnings & Tax Calculator (2026 Split & 2027) | GigNetPay",
     description:
       "Free Shipt Shopper profit and 1099 tax calculator. Factor in shopping + delivery hours, Target prepaid runs, 2027 ($0.765/mi) & 2026 split IRS mileage deductions, and SE tax.",
     appName: "Shipt Shopper Earnings & Tax Calculator",
@@ -787,7 +787,7 @@ export const APP_PAGES = [
     h1: "Roadie Driver Profit & Tax Calculator (2026 & 2027)",
     subtitle:
       "Calculate your true Roadie (UPS) gig profit on Home Depot, Best Buy, airport luggage, and XL hauls using actual truck/SUV MPG, 2027 ($0.765/mi) or 2026 split IRS mileage, and SE tax.",
-    title: "Roadie Driver Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigProfitTax",
+    title: "Roadie Driver Profit & Tax Calculator (2026 Split & 2027 IRS Rate) | GigNetPay",
     description:
       "Free Roadie driver profit and 1099 tax calculator. Evaluate high-mile and XL/Huge gigs in SUVs, vans, or trucks with 2027 ($0.765/mi) & 2026 split IRS mileage deductions.",
     appName: "Roadie Driver Profit & Tax Calculator",

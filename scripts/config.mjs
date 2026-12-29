@@ -5,9 +5,9 @@
  * 3. Re-run `node scripts/build-pages.mjs` to update all 71 pages + sitemap.xml + robots.txt.
  */
 export const SITE_CONFIG = {
-  brandName: "GigProfitTax",
-  siteUrl: "https://gigprofittax.com",
-  contactEmail: "hello@gigprofittax.com",
+  brandName: "GigNetPay",
+  siteUrl: "https://gignetpay.com",
+  contactEmail: "hello@gignetpay.com",
   lastUpdated: "2026-12-29",
   irsRates: {
     rate2027: 0.765,

@@ -1,5 +1,5 @@
 /**
- * Automated Verification Suite for GigProfitTax (71-Page Static Site)
+ * Automated Verification Suite for GigNetPay (71-Page Static Site)
  * Verifies:
  *  1. Verified IRS 2027 ($0.765/mi) and 2026 Split ($0.725 / $0.76) formulas & edge cases
  *  2. Standard Mileage vs. Actual Vehicle Expenses comparison math

@@ -1,5 +1,5 @@
 /**
- * Zero-dependency local static preview server for GigProfitTax
+ * Zero-dependency local static preview server for GigNetPay
  * Serves clean directory URLs (e.g. /doordash-profit-calculator -> index.html)
  * Usage: node scripts/preview-server.mjs
  */
@@ -59,5 +59,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, "127.0.0.1", () => {
-  console.log(`GigProfitTax preview running at http://localhost:${PORT}/`);
+  console.log(`GigNetPay preview running at http://localhost:${PORT}/`);
 });

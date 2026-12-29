@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gigprofittax.com/sitemap.xml
+Sitemap: https://gignetpay.com/sitemap.xml

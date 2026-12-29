@@ -14,7 +14,7 @@ export const GUIDE_PAGES = [
     h1: "How to Calculate the 2026 Split IRS Mileage Rate ($0.725 vs. $0.76) on Schedule C",
     subtitle:
       "A step-by-step walkthrough for DoorDash, Uber, Instacart, and Amazon Flex drivers splitting their 2026 mileage log at June 30 before filing in 2027.",
-    title: "2026 Split IRS Mileage Rate Guide ($0.725 H1 vs $0.76 H2) for Gig Workers | GigProfitTax",
+    title: "2026 Split IRS Mileage Rate Guide ($0.725 H1 vs $0.76 H2) for Gig Workers | GigNetPay",
     description:
       "Learn how to split your 2026 gig-worker mileage log between Jan–Jun ($0.725/mi) and Jul–Dec ($0.76/mi) for IRS Schedule C, plus how 2027 increases to $0.765/mile.",
     ctaSlug: "",
@@ -104,7 +104,7 @@ export const GUIDE_PAGES = [
     h1: "Standard Mileage ($0.765/mi) vs. Actual Vehicle Expenses: Which Saves Gig Drivers More in 2027?",
     subtitle:
       "Understand the IRS rules, real-world break-even math for hybrids vs. SUVs, and the critical first-year election trap before choosing your Schedule C vehicle deduction.",
-    title: "Standard Mileage ($0.765/mi) vs Actual Expenses for Gig Drivers (2027) | GigProfitTax",
+    title: "Standard Mileage ($0.765/mi) vs Actual Expenses for Gig Drivers (2027) | GigNetPay",
     description:
       "Compare the 2027 IRS $0.765/mile standard deduction against Actual Vehicle Expenses (gas, insurance, repairs, depreciation) for DoorDash, Uber, and Amazon Flex drivers.",
     ctaSlug: "",
@@ -161,7 +161,7 @@ export const GUIDE_PAGES = [
     h1: "Uber & Lyft 1099-K Gross Fares vs. Net Payouts: How Not to Overpay Taxes",
     subtitle:
       "Why your Uber or Lyft Form 1099-K is thousands of dollars higher than what landed in your bank account—and the exact Schedule C lines to deduct platform fees.",
-    title: "Uber & Lyft 1099-K Gross vs Net Payout Tax Guide (2026 & 2027) | GigProfitTax",
+    title: "Uber & Lyft 1099-K Gross vs Net Payout Tax Guide (2026 & 2027) | GigNetPay",
     description:
       "Avoid overpaying self-employment tax on Uber and Lyft Form 1099-K gross fares. Learn how to deduct booking fees, service fees, and split-year mileage on Schedule C.",
     ctaSlug: "uber-driver-tax-calculator",
@@ -192,7 +192,7 @@ export const GUIDE_PAGES = [
     `,
     faqs: [
       {
-        q: "Should I enter my 1099-K gross amount or my bank deposits into GigProfitTax?",
+        q: "Should I enter my 1099-K gross amount or my bank deposits into GigNetPay?",
         a: "For weekly/monthly profit checks, entering your net bank payouts (what Uber/Lyft deposited to you) gives the cleanest real-world hourly wage. If you enter full 1099-K gross fares, add Uber/Lyft's service fees into Other Deductible Expenses—both produce the exact same Taxable Net Profit."
       },
       {
@@ -220,7 +220,7 @@ export const GUIDE_PAGES = [
     h1: "2027 Quarterly Estimated Taxes for Gig Workers: Dates, Safe Harbor Rules & How Much to Save",
     subtitle:
       "Avoid IRS underpayment penalties in 2027 with exact Form 1040-ES due dates, safe-harbor rules, and a simple weekly tax-bucket percentage for 1099 drivers.",
-    title: "2027 Quarterly Estimated Taxes for Gig Workers (Form 1040-ES Guide) | GigProfitTax",
+    title: "2027 Quarterly Estimated Taxes for Gig Workers (Form 1040-ES Guide) | GigNetPay",
     description:
       "Complete 2027 quarterly estimated tax calendar (Form 1040-ES) for DoorDash, Uber, Instacart, and Amazon Flex drivers. Learn safe-harbor rules and how much to set aside weekly.",
     ctaSlug: "",
@@ -310,7 +310,7 @@ export const GUIDE_PAGES = [
     h1: "Top 15 IRS Tax Deductions for Gig Workers in 2027 (Beyond Standard Mileage)",
     subtitle:
       "Every ordinary and necessary Schedule C business write-off DoorDash, Uber, Instacart, and Amazon Flex drivers can legally claim on top of the $0.765/mile 2027 rate.",
-    title: "Top 15 Tax Deductions for Gig Workers in 2027 (Schedule C Checklist) | GigProfitTax",
+    title: "Top 15 Tax Deductions for Gig Workers in 2027 (Schedule C Checklist) | GigNetPay",
     description:
       "Complete 2027 Schedule C tax deduction checklist for US gig drivers. Learn which 15 business expenses you can legally deduct on top of the $0.765/mile IRS mileage rate.",
     ctaSlug: "",
