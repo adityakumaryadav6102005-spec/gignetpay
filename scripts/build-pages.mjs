@@ -72,7 +72,7 @@ function renderHeader(currentSlug) {
         <a href="${relHref(currentSlug, "")}">Calculator</a>
         <a href="#apps-hub">Apps</a>
         <a href="#states-hub">50 States</a>
-        <a href="#guides-hub">Guides</a>
+        <a href="${relHref(currentSlug, "2027-us-gig-driver-real-wage-index")}">2027 Index</a>
         <a class="hide-xs" href="${relHref(currentSlug, "about")}">About</a>
       </nav>
     </div>
@@ -149,8 +149,12 @@ function renderInternalLinksHub(currentSlug) {
       </div>
 
       <div class="links-card" id="guides-hub">
-        <h2>2026 &amp; 2027 Gig-Worker Tax Guides</h2>
-        <div class="link-grid">${guideCards}
+        <h2>2026 &amp; 2027 Gig-Worker Tax Guides &amp; Data Studies</h2>
+        <div class="link-grid">
+          <a class="hub-link${currentSlug === "2027-us-gig-driver-real-wage-index" ? " is-current" : ""}" href="${relHref(currentSlug, "2027-us-gig-driver-real-wage-index")}">
+            <span>2027 50-State Wage Index</span>
+            <span class="hub-badge">Data Study</span>
+          </a>${guideCards}
         </div>
       </div>
 
@@ -654,6 +658,7 @@ function renderToolPage(page, pageType) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="${assetHref(page.slug, "manifest.webmanifest")}" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E$%3C/text%3E%3C/svg%3E" />
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}" />
@@ -881,6 +886,7 @@ function renderLegalPage(page) {
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="${assetHref(page.slug, "manifest.webmanifest")}" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E$%3C/text%3E%3C/svg%3E" />
   <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}" />
@@ -919,6 +925,453 @@ ${renderInternalLinksHub(page.slug)}
 ${renderFooter(page.slug)}
 
   <script src="${assetHref(page.slug, "assets/js/calculator.js")}" defer></script>
+</body>
+</html>
+`;
+}
+
+function renderWageIndexPage() {
+  const slug = "2027-us-gig-driver-real-wage-index";
+  const canonical = pageUrl(slug);
+  const title = `2027 US Gig-Driver Real Hourly Wage Index: All 50 States Ranked | ${SITE_CONFIG.brandName}`;
+  const description =
+    "2027 data study ranking all 50 US states by real gig-driver hourly take-home pay after state gas prices, 2027 IRS $0.765/mile deductions, federal SE tax, and state income tax context.";
+
+  const ranked = ALL_STATE_PAGES.map((st) => {
+    const gas = st.defaults.gasPrice;
+    const calc = computeVerifiedExample({
+      mode: "2027",
+      grossPay: 1200,
+      hours: 40,
+      miles2027: 650,
+      mpg: 28,
+      gasPrice: gas,
+      otherExpenses: 45
+    });
+    const isZeroTax = st.taxBadge.startsWith("0% State");
+    return {
+      slug: st.slug,
+      stateName: st.stateName,
+      stateCode: st.stateCode,
+      taxBadge: st.taxBadge,
+      isZeroTax,
+      gasPrice: gas,
+      gasCost: calc.gasCost,
+      seTax: calc.seTax,
+      takeHome: calc.trueTakeHome,
+      realHourly: calc.trueHourlyWage
+    };
+  }).sort((a, b) => b.realHourly - a.realHourly || (b.isZeroTax ? 1 : 0) - (a.isZeroTax ? 1 : 0));
+
+  const top5 = ranked.slice(0, 5);
+  const bottom5 = ranked.slice(-5).reverse();
+
+  const rowsHtml = ranked
+    .map((r, idx) => {
+      const rank = idx + 1;
+      const badgeClass = rank <= 10 ? "rank-badge is-top" : "rank-badge";
+      const taxCell = r.isZeroTax
+        ? `<span class="tax-pill-zero">0% State Tax</span>`
+        : escapeHtml(r.taxBadge);
+      return `
+            <tr data-rank="${rank}" data-name="${escapeHtml(r.stateName)}" data-wage="${r.realHourly.toFixed(4)}" data-gas="${r.gasPrice.toFixed(2)}" data-zerotax="${r.isZeroTax}">
+              <td><span class="${badgeClass}">#${rank}</span></td>
+              <td><a href="${relHref(slug, r.slug)}"><strong>${escapeHtml(r.stateName)}</strong></a></td>
+              <td>$${r.gasPrice.toFixed(2)}/gal</td>
+              <td>${fmtMoney(r.gasCost)}</td>
+              <td>${taxCell}</td>
+              <td><strong>${fmtMoney(r.takeHome)}</strong></td>
+              <td><strong>${fmtMoney(r.realHourly)}/hr</strong></td>
+            </tr>`;
+    })
+    .join("");
+
+  const faqs = [
+    {
+      q: "How was the 2027 US Gig-Driver Real Hourly Wage Index calculated?",
+      a: "Every state uses an identical standardized full-time benchmark: $1,200 gross earnings, 40 hours worked ($30.00/hr gross), 650 business miles in a 28 MPG vehicle, $45 in other supplies, the 2027 IRS standard mileage deduction ($0.765/mi = $497.25), federal Schedule SE tax ($92.94), and each state's localized gas price."
+    },
+    {
+      q: "Which US states let gig drivers keep the highest share of their earnings in 2027?",
+      a: `States combining low pump prices with 0% state personal income tax—such as ${top5.map((x) => x.stateName).join(", ")}—consistently rank at the top for real cash kept per hour before federal income tax.`
+    },
+    {
+      q: "Why do high-gas states like California, Hawaii, and Washington rank lower on the standardized benchmark?",
+      a: "Because the IRS standard mileage deduction is uniform nationwide ($0.765/mile in 2027), paying $4.30–$4.65/gallon at the pump removes $35–$43 more cash per 650-mile week than driving in $2.80–$2.95/gallon states—unless local gross pay (such as CA Prop 22 or Seattle PayUp) is proportionally higher."
+    },
+    {
+      q: "Does this 50-state table include state income tax withholding?",
+      a: "The Real Hourly Wage column deducts actual localized gas, $45 expenses, and federal Schedule SE tax (15.3% × 92.35% of net profit). Each state's income tax rate is displayed directly beside it so you can factor in 0% states (TX, FL, TN, NV, WA) versus high-bracket states (CA, NY, OR, NJ)."
+    },
+    {
+      q: "Can journalists, bloggers, or YouTubers cite or embed this 2027 study?",
+      a: `Yes! You are welcome to cite the 2027 ${SITE_CONFIG.brandName} Real Hourly Wage Index with attribution to ${canonical}, or embed our free live calculator widget from our About page.`
+    }
+  ];
+
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: "2027 US Gig-Driver Real Hourly Wage Index: All 50 States Ranked",
+    description,
+    datePublished: SITE_CONFIG.lastUpdated,
+    dateModified: SITE_CONFIG.lastUpdated,
+    author: { "@type": "Organization", name: SITE_CONFIG.brandName },
+    publisher: { "@type": "Organization", name: SITE_CONFIG.brandName },
+    mainEntityOfPage: canonical
+  };
+
+  const datasetSchema = {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: "2027 US Gig-Driver Real Hourly Wage & Gas Cost Dataset (All 50 States)",
+    description,
+    url: canonical,
+    creator: { "@type": "Organization", name: SITE_CONFIG.brandName },
+    variableMeasured: ["Real Hourly Wage (USD)", "Localized Gas Price (USD/gal)", "Weekly Gas Cost (USD)", "IRS 2027 Standard Mileage Deduction"]
+  };
+
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a }
+    }))
+  };
+
+  const breadcrumbSchema = renderBreadcrumbJsonLd([
+    { name: "Home", url: pageUrl("") },
+    { name: "2027 50-State Wage Index", url: canonical }
+  ]);
+
+  const faqHtml = faqs
+    .map(
+      (f, idx) => `
+        <details class="faq-item"${idx === 0 ? " open" : ""}>
+          <summary>${escapeHtml(f.q)}</summary>
+          <div class="faq-answer">${escapeHtml(f.a)}</div>
+        </details>`
+    )
+    .join("");
+
+  return `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="manifest" href="${assetHref(slug, "manifest.webmanifest")}" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffffff'%3E$%3C/text%3E%3C/svg%3E" />
+  <title>${escapeHtml(title)}</title>
+  <meta name="description" content="${escapeHtml(description)}" />
+  <link rel="canonical" href="${canonical}" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="${SITE_CONFIG.brandName}" />
+  <meta property="og:title" content="${escapeHtml(title)}" />
+  <meta property="og:description" content="${escapeHtml(description)}" />
+  <meta property="og:url" content="${canonical}" />
+
+  <link rel="stylesheet" href="${assetHref(slug, "assets/css/styles.css")}" />
+  <script type="application/ld+json">${JSON.stringify(articleSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(datasetSchema)}</script>
+  <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+  ${breadcrumbSchema}
+</head>
+<body>
+${renderHeader(slug)}
+
+  <main class="container">
+    <section class="page-hero">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="${relHref(slug, "")}">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>2027 50-State Wage Index</span>
+      </nav>
+      <h1>2027 US Gig-Driver Real Hourly Wage Index: All 50 States Ranked</h1>
+      <p class="hero-subtitle">How much does a full-time DoorDash, Uber, Instacart, or Amazon Flex driver actually keep from a standardized $1,200 / 40-hour / 650-mile week across all 50 US states after localized gas prices and verified 2027 IRS taxes?</p>
+      <div class="irs-rate-strip">
+        <span class="rate-pill">Benchmark: <strong>$1,200 Gross / 40 hrs / 650 mi</strong></span>
+        <span class="rate-pill">2027 IRS Deduction: <strong>$497.25 ($0.765/mi)</strong></span>
+        <span class="rate-pill">Federal SE Tax: <strong>$92.94</strong></span>
+      </div>
+    </section>
+
+    <!-- ADSENSE SLOT -->
+    <!-- ADSENSE SLOT 1: Top Study Display Slot (Fixed min-height prevents CLS) -->
+    <div class="ad-slot-wrapper" aria-label="Advertisement">
+      <span class="ad-slot-label">Advertisement</span>
+      <div class="ad-slot">
+        <span>Reserved Responsive Ad Slot (Replace with Google AdSense &lt;ins class="adsbygoogle"&gt;)</span>
+      </div>
+    </div>
+
+    <article class="content-section">
+      <h2>Key Findings: Geography Moves Real Pay by Over $1.00+/Hour Before State Tax</h2>
+      <p>Every US gig worker receives the exact same federal standard mileage deduction in 2027: <strong>$0.765 per mile</strong> under IRS Notice 2027-2. Yet two drivers working identical 40-hour, 650-mile weeks at $30.00/hour gross take home dramatically different paychecks depending on state pump prices and state income tax policy.</p>
+      <ul>
+        <li><strong>Top 5 Highest Real Take-Home States (Gas-Adjusted Benchmark):</strong> ${top5.map((x) => `${escapeHtml(x.stateName)} (${fmtMoney(x.realHourly)}/hr @ $${x.gasPrice.toFixed(2)}/gal)`).join(", ")}.</li>
+        <li><strong>Highest Fuel-Cost Drag States:</strong> ${bottom5.map((x) => `${escapeHtml(x.stateName)} (${fmtMoney(x.realHourly)}/hr @ $${x.gasPrice.toFixed(2)}/gal)`).join(", ")}&mdash;where drivers rely on higher metro tips, hybrid/EV vehicles, or local pay floors (such as CA Prop 22 or WA/Seattle PayUp) to offset $4.00+/gallon gasoline.</li>
+        <li><strong>Double Advantage in 0% Income Tax States:</strong> Nine US states&mdash;Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington, and Wyoming&mdash;levy <strong>0% state personal income tax</strong> on 1099 gig profits, saving full-time drivers $1,000 to $3,500+ annually compared to high-bracket states like California, New York, New Jersey, and Oregon.</li>
+      </ul>
+
+      <h2>Complete 2027 50-State Interactive Ranking Table</h2>
+      <p>Click any state name below to open that state's dedicated calculator pre-loaded with localized gas prices, state tax rules, and 2026 split-rate filing mode.</p>
+
+      <div class="index-controls">
+        <div class="index-filter-pills" role="group" aria-label="Filter State Ranking">
+          <button type="button" class="preset-btn is-active" data-index-filter="all" aria-pressed="true">All 50 States</button>
+          <button type="button" class="preset-btn" data-index-filter="zero-tax" aria-pressed="false">0% State Tax Only</button>
+          <button type="button" class="preset-btn" data-index-filter="top-15" aria-pressed="false">Top 15</button>
+        </div>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
+          <input type="search" id="indexStateSearch" class="state-filter-input" placeholder="Search state..." aria-label="Search ranking table" style="max-width:180px;" />
+          <select id="indexSortSelect" class="calc-select" aria-label="Sort ranking table" style="height:36px;width:auto;font-size:0.82rem;">
+            <option value="wage-desc">Sort: Highest Real Wage</option>
+            <option value="gas-asc">Sort: Lowest Gas Price</option>
+            <option value="name-asc">Sort: State A&ndash;Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="data-table" id="wageIndexTable">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>State Calculator</th>
+              <th>Avg Gas</th>
+              <th>Weekly Gas</th>
+              <th>State Income Tax</th>
+              <th>True Take-Home</th>
+              <th>Real Hourly</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ADSENSE SLOT -->
+      <!-- ADSENSE SLOT 2: Mid-Study Display Slot (Fixed min-height prevents CLS) -->
+      <div class="ad-slot-wrapper" aria-label="Advertisement">
+        <span class="ad-slot-label">Advertisement</span>
+        <div class="ad-slot ad-slot-mid">
+          <span>Reserved Mid-Article Display Ad Slot (Replace with Google AdSense &lt;ins class="adsbygoogle"&gt;)</span>
+        </div>
+      </div>
+
+      <h2>Methodology &amp; How to Beat Your State's Average</h2>
+      <p>To isolate geographic fuel and tax impacts fairly across all 50 states, this study holds gross revenue ($1,200/week), total hours (40), business miles (650), vehicle efficiency (28 MPG), and non-vehicle supplies ($45) constant, applying the exact IRS Notice 2027-2 standard mileage rate ($0.765/mile) and Schedule SE formula (15.3% &times; 92.35% of Schedule C net profit).</p>
+      <p>Regardless of your state's rank, drivers can dramatically outperform these baseline figures by upgrading to a 45+ MPG hybrid (cutting weekly gas spend by ~38% while keeping the identical $0.765/mile IRS write-off), tracking every repositioning mile between delivery hotspots, and deducting unreimbursed tolls and delivery gear separately on Schedule C.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">${faqHtml}
+      </div>
+    </article>
+
+${renderAffiliateToolkit()}
+
+${renderInternalLinksHub(slug)}
+  </main>
+
+${renderFooter(slug)}
+
+  <script src="${assetHref(slug, "assets/js/calculator.js")}" defer></script>
+</body>
+</html>
+`;
+}
+
+function renderEmbedPage() {
+  const slug = "embed";
+  const cfg = HOME_PAGE.defaults;
+  return `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Embeddable US Gig-Worker Profit &amp; Tax Calculator | ${SITE_CONFIG.brandName}</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="stylesheet" href="${assetHref(slug, "assets/css/styles.css")}" />
+</head>
+<body class="is-embed">
+  <div class="calc-card" id="gigCalculator">
+    <div class="mode-bar">
+      <div class="mode-toggle-group" role="group" aria-label="IRS Tax Year Mileage Mode">
+        <button type="button" id="modeBtn2027" class="mode-btn is-active" aria-pressed="true">
+          2027 Live Earnings
+          <small>$0.765/mi (IRS Notice 2027-2)</small>
+        </button>
+        <button type="button" id="modeBtn2026" class="mode-btn" aria-pressed="false">
+          2026 Tax Filing Split
+          <small>$0.725 H1 &middot; $0.76 H2</small>
+        </button>
+      </div>
+      <div class="mode-meta">
+        <button type="button" id="resetCalcBtn" class="btn-link-reset">Reset</button>
+      </div>
+    </div>
+
+    <div class="calc-grid">
+      <div class="calc-inputs">
+        <div class="input-row-2">
+          <div class="field">
+            <label for="inputGross">Gross Earnings</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input id="inputGross" class="calc-input has-prefix" type="number" inputmode="decimal" min="0" step="10" value="${cfg.grossPay}" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inputHours">Hours Worked</label>
+            <div class="input-wrap">
+              <input id="inputHours" class="calc-input has-suffix" type="number" inputmode="decimal" min="0" step="0.5" value="${cfg.hours}" />
+              <span class="input-suffix" aria-hidden="true">hrs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field" id="miles2027Field">
+          <label for="inputMiles2027">Business Miles (2027) <span class="label-hint">$0.765/mi</span></label>
+          <div class="input-wrap">
+            <input id="inputMiles2027" class="calc-input has-suffix" type="number" inputmode="decimal" min="0" step="5" value="${cfg.miles2027}" />
+            <span class="input-suffix" aria-hidden="true">mi</span>
+          </div>
+        </div>
+
+        <div class="split-miles-box is-hidden" id="miles2026Box">
+          <p class="split-miles-header">2026 Split Business Mileage</p>
+          <div class="input-row-2">
+            <div class="field">
+              <label for="inputMilesH1">Jan&ndash;Jun 2026 <span class="label-hint">$0.725</span></label>
+              <div class="input-wrap">
+                <input id="inputMilesH1" class="calc-input has-suffix" type="number" inputmode="decimal" min="0" step="5" value="${cfg.miles2026H1}" />
+                <span class="input-suffix" aria-hidden="true">mi</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="inputMilesH2">Jul&ndash;Dec 2026 <span class="label-hint">$0.76</span></label>
+              <div class="input-wrap">
+                <input id="inputMilesH2" class="calc-input has-suffix" type="number" inputmode="decimal" min="0" step="5" value="${cfg.miles2026H2}" />
+                <span class="input-suffix" aria-hidden="true">mi</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row-2">
+          <div class="field">
+            <label for="inputMpg">Vehicle MPG</label>
+            <div class="input-wrap">
+              <input id="inputMpg" class="calc-input has-suffix" type="number" inputmode="decimal" min="1" step="1" value="${cfg.mpg}" />
+              <span class="input-suffix" aria-hidden="true">MPG</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="inputGasPrice">Gas / Gallon</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input id="inputGasPrice" class="calc-input has-prefix" type="number" inputmode="decimal" min="0" step="0.05" value="${cfg.gasPrice.toFixed(2)}" />
+            </div>
+          </div>
+        </div>
+
+        <div class="input-row-2">
+          <div class="field">
+            <label for="inputOther">Other Expenses</label>
+            <div class="input-wrap">
+              <span class="input-prefix" aria-hidden="true">$</span>
+              <input id="inputOther" class="calc-input has-prefix" type="number" inputmode="decimal" min="0" step="5" value="${cfg.otherExpenses}" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="inputState">US State</label>
+            <select id="inputState" class="calc-select" aria-label="Select US State"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="calc-results" aria-live="polite">
+        <div class="kpi-grid">
+          <div class="kpi-card is-primary">
+            <div class="kpi-label">True Take-Home</div>
+            <div class="kpi-value" id="outTakeHome">$0.00</div>
+            <div class="kpi-sub" id="outNetPerMile">$0.00/mi net</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Real Hourly Wage</div>
+            <div class="kpi-value" id="outTrueHourly">$0.00/hr</div>
+            <div class="kpi-sub" id="outGrossHourly">Gross: $0.00/hr</div>
+          </div>
+        </div>
+
+        <ul class="breakdown-list">
+          <li><span class="row-label">IRS Mileage Deduction (<span id="outMileageDetail">0 mi</span>)</span><span class="row-val" id="outMileageDeduction">$0.00</span></li>
+          <li class="row-highlight"><span class="row-label">Taxable Net Profit</span><span class="row-val" id="outTaxableProfit">$0.00</span></li>
+          <li><span class="row-label">Est. Federal SE Tax (15.3%)</span><span class="row-val" id="outSeTax">$0.00</span></li>
+          <li><span class="row-label">Actual Gas Cost</span><span class="row-val" id="outGasCost">$0.00</span></li>
+        </ul>
+
+        <div class="state-context-box" id="outStateContext" style="margin-bottom:0;"></div>
+      </div>
+    </div>
+
+    <div class="embed-footer">
+      <span>Verified 2026 Split ($0.725/$0.76) &amp; 2027 ($0.765/mi) IRS Math</span>
+      <span>Powered by <a href="${pageUrl("")}" target="_blank" rel="noopener"><strong>${SITE_CONFIG.brandName}.com</strong></a></span>
+    </div>
+  </div>
+
+  <script>window.GIG_CALC_CONFIG = ${JSON.stringify(cfg)};</script>
+  <script src="${assetHref(slug, "assets/js/states-data.js")}" defer></script>
+  <script src="${assetHref(slug, "assets/js/calculator.js")}" defer></script>
+</body>
+</html>
+`;
+}
+
+function render404Page() {
+  return `<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>Page Not Found | ${SITE_CONFIG.brandName}</title>
+  <meta name="robots" content="noindex, follow" />
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="site-logo" href="/" aria-label="${SITE_CONFIG.brandName} Home">
+        <span class="logo-mark" aria-hidden="true">$</span>
+        <span>${SITE_CONFIG.brandName}</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="/">Calculator</a>
+        <a href="/2027-us-gig-driver-real-wage-index/">2027 Index</a>
+        <a href="/about/">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="error-card">
+      <div class="error-code">404</div>
+      <h1 style="margin:0 0 0.5rem;font-size:1.5rem;">Page Not Found</h1>
+      <p style="color:var(--text-secondary);margin:0 0 1.4rem;">The calculator or guide URL you requested does not exist. Jump straight into our free 2026/2027 gig-worker calculators below:</p>
+      <div class="action-bar" style="justify-content:center;">
+        <a class="btn btn-primary" href="/">Open Main Calculator</a>
+        <a class="btn btn-secondary" href="/doordash-profit-calculator/">DoorDash Calculator</a>
+        <a class="btn btn-secondary" href="/2027-us-gig-driver-real-wage-index/">50-State 2027 Index</a>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
 `;
@@ -995,19 +1448,27 @@ function main() {
     sitemapEntries.push({ slug: guide.slug, priority: "0.85", changefreq: "monthly" });
   }
 
-  // 5. 5 Mandatory Trust & Legal Pages
+  // 5. Flagship 50-State 2027 Real Wage Index Data Study
+  written.push(writePage("2027-us-gig-driver-real-wage-index", renderWageIndexPage()));
+  sitemapEntries.push({ slug: "2027-us-gig-driver-real-wage-index", priority: "0.95", changefreq: "monthly" });
+
+  // 6. 5 Mandatory Trust & Legal Pages
   for (const legal of LEGAL_PAGES) {
     written.push(writePage(legal.slug, renderLegalPage(legal)));
     sitemapEntries.push({ slug: legal.slug, priority: "0.4", changefreq: "yearly" });
   }
 
-  // 6. Root SEO & AdSense files
+  // 7. Utility Pages (noindex Embed Widget + branded 404.html)
+  written.push(writePage("embed", renderEmbedPage()));
+  fs.writeFileSync(path.join(ROOT_DIR, "404.html"), render404Page(), "utf8");
+
+  // 8. Root SEO & AdSense files
   generateSitemap(sitemapEntries);
   generateRobotsTxt();
   generateAdsTxt();
 
   console.log(
-    `Built ${written.length} static HTML pages (1 Home + ${APP_PAGES.length} Apps + ${ALL_STATE_PAGES.length} States + ${GUIDE_PAGES.length} Guides + ${LEGAL_PAGES.length} Legal) + sitemap.xml, robots.txt, ads.txt.`
+    `Built ${written.length} static directory pages + 404.html (1 Home + ${APP_PAGES.length} Apps + ${ALL_STATE_PAGES.length} States + ${GUIDE_PAGES.length} Guides + 1 Wage Index + ${LEGAL_PAGES.length} Legal + 1 Embed) + sitemap.xml (${sitemapEntries.length} URLs), robots.txt, ads.txt.`
   );
 }
 

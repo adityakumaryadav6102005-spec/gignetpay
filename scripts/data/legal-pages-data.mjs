@@ -27,7 +27,15 @@ export const LEGAL_PAGES = [
       </ul>
 
       <h2>Editorial Independence</h2>
-      <p>${SITE_CONFIG.brandName} is an independent informational resource and is not affiliated with, endorsed by, or sponsored by DoorDash, Uber Technologies, Lyft, Instacart, Amazon, or the Internal Revenue Service (IRS). To keep every calculator completely free with no paywalls, we support site maintenance through clearly labeled display advertising.</p>
+      <p>${SITE_CONFIG.brandName} is an independent informational resource and is not affiliated with, endorsed by, or sponsored by DoorDash, Uber Technologies, Lyft, Instacart, Amazon, or the Internal Revenue Service (IRS). To keep every calculator completely free with no paywalls, we support site maintenance through clearly labeled display advertising and disclosed partner links.</p>
+
+      <h2>Embed This Free Calculator on Your Blog or Website</h2>
+      <p>Run a rideshare blog, delivery YouTube site, or CPA practice? You may embed our lightweight, ad-free mini calculator widget for free using the snippet below:</p>
+      <div class="embed-code-box" id="embedCodeSnippet">&lt;iframe src="${SITE_CONFIG.siteUrl}/embed/" title="${SITE_CONFIG.brandName} 2026 &amp; 2027 Gig Profit Calculator" width="100%" height="680" style="border:1px solid #e2e8f0;border-radius:12px;" loading="lazy"&gt;&lt;/iframe&gt;&lt;p style="font-size:12px;margin-top:6px;"&gt;Powered by &lt;a href="${SITE_CONFIG.siteUrl}/" target="_blank" rel="noopener"&gt;${SITE_CONFIG.brandName} Gig-Worker Profit &amp;amp; Tax Calculator&lt;/a&gt;&lt;/p&gt;</div>
+      <div class="action-bar" style="margin-top:0.5rem;">
+        <button type="button" id="copyEmbedCodeBtn" class="btn btn-secondary">Copy Embed Code</button>
+        <span class="copy-feedback" id="embedCopyFeedback" role="status" aria-live="polite"></span>
+      </div>
     `
   },
   {

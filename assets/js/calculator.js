@@ -678,9 +678,85 @@
     });
   }
 
+  /* ========================================================================
+     50-State Wage Index Table Filter & Sort + Embed Code Copier
+     ======================================================================== */
+  function initWageIndexTable() {
+    var table = document.getElementById("wageIndexTable");
+    if (!table) return;
+    var tbody = table.querySelector("tbody");
+    var searchEl = document.getElementById("indexStateSearch");
+    var filterBtns = document.querySelectorAll("[data-index-filter]");
+    var sortEl = document.getElementById("indexSortSelect");
+    var activeFilter = "all";
+
+    function applyTableView() {
+      var rows = Array.prototype.slice.call(tbody.querySelectorAll("tr"));
+      var q = searchEl ? searchEl.value.trim().toLowerCase() : "";
+      var sortBy = sortEl ? sortEl.value : "wage-desc";
+
+      rows.sort(function (a, b) {
+        if (sortBy === "gas-asc") {
+          return parseFloat(a.dataset.gas) - parseFloat(b.dataset.gas);
+        }
+        if (sortBy === "name-asc") {
+          return a.dataset.name.localeCompare(b.dataset.name);
+        }
+        return parseFloat(b.dataset.wage) - parseFloat(a.dataset.wage);
+      });
+
+      rows.forEach(function (row) {
+        var nameMatch = !q || row.dataset.name.toLowerCase().indexOf(q) !== -1;
+        var typeMatch =
+          activeFilter === "all" ||
+          (activeFilter === "zero-tax" && row.dataset.zerotax === "true") ||
+          (activeFilter === "top-15" && parseInt(row.dataset.rank, 10) <= 15);
+        row.classList.toggle("is-hidden", !(nameMatch && typeMatch));
+        tbody.appendChild(row);
+      });
+    }
+
+    if (searchEl) searchEl.addEventListener("input", applyTableView);
+    if (sortEl) sortEl.addEventListener("change", applyTableView);
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        activeFilter = btn.getAttribute("data-index-filter") || "all";
+        filterBtns.forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle("is-active", isAct);
+          b.setAttribute("aria-pressed", String(isAct));
+        });
+        applyTableView();
+      });
+    });
+  }
+
+  function initEmbedCopy() {
+    var btn = document.getElementById("copyEmbedCodeBtn");
+    var codeEl = document.getElementById("embedCodeSnippet");
+    var fb = document.getElementById("embedCopyFeedback");
+    if (!btn || !codeEl) return;
+    btn.addEventListener("click", function () {
+      var text = codeEl.textContent.trim();
+      function done() {
+        if (fb) {
+          fb.textContent = "Embed snippet copied.";
+          setTimeout(function () { fb.textContent = ""; }, 2800);
+        }
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });
+      } else {
+        fallbackCopy(text, done);
+      }
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     initCalculator();
     initCookieBanner();
     initStateHubFilter();
+    initWageIndexTable();
+    initEmbedCopy();
   });
 })();

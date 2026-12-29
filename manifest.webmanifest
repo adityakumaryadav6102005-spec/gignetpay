@@ -1,0 +1,9 @@
+{
+  "name": "GigNetPay — US Gig-Worker Profit & Tax Calculator",
+  "short_name": "GigNetPay",
+  "description": "Free 1099 US gig-worker profit, gas, and IRS 2026/2027 mileage tax calculator.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e"
+}

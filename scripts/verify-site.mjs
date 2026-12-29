@@ -117,6 +117,7 @@ const allPages = [
   ...APP_PAGES.map((p) => ({ slug: p.slug, kind: "tool" })),
   ...allStates.map((p) => ({ slug: p.slug, kind: "tool" })),
   ...GUIDE_PAGES.map((p) => ({ slug: p.slug, kind: "guide" })),
+  { slug: "2027-us-gig-driver-real-wage-index", kind: "study" },
   ...LEGAL_PAGES.map((p) => ({ slug: p.slug, kind: "legal" }))
 ];
 
@@ -152,7 +153,7 @@ for (const { slug, kind } of allPages) {
     if (!exists) throw new Error(`Broken relative link "${r}" on ${slug || "/"}`);
   }
 
-  if (kind === "home" || kind === "tool" || kind === "guide") {
+  if (kind === "home" || kind === "tool" || kind === "guide" || kind === "study") {
     // Check AdSense slots
     const adCount = (html.match(/<!-- ADSENSE SLOT -->/g) || []).length;
     if (adCount !== 2) throw new Error(`Expected 2 ADSENSE SLOT comments on ${slug}, got ${adCount}`);
@@ -177,6 +178,10 @@ for (const { slug, kind } of allPages) {
       if (!types.includes("Article") || !types.includes("FAQPage") || !types.includes("BreadcrumbList")) {
         throw new Error(`Missing Article/FAQPage/BreadcrumbList JSON-LD on ${slug}`);
       }
+    } else if (kind === "study") {
+      if (!types.includes("Article") || !types.includes("Dataset") || !types.includes("FAQPage") || !types.includes("BreadcrumbList")) {
+        throw new Error(`Missing Article/Dataset/FAQPage/BreadcrumbList JSON-LD on ${slug}`);
+      }
     }
 
     // Word count check (exclude ad placeholder text)
@@ -200,9 +205,9 @@ for (const { slug, kind } of allPages) {
   }
 }
 
-// 4. Verify root SEO & AdSense files
-for (const f of ["sitemap.xml", "robots.txt", "ads.txt"]) {
-  if (!fs.existsSync(path.join(root, f))) throw new Error(`Missing root file: ${f}`);
+// 4. Verify root SEO, AdSense, Cloudflare, PWA & utility files
+for (const f of ["sitemap.xml", "robots.txt", "ads.txt", "_headers", "manifest.webmanifest", "404.html", "embed/index.html"]) {
+  if (!fs.existsSync(path.join(root, f))) throw new Error(`Missing required file: ${f}`);
 }
 const sitemap = fs.readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const locCount = (sitemap.match(/<loc>/g) || []).length;
